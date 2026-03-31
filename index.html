@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ООО «Аметист-СПГ» — производство и оптовые поставки сжиженного природного газа (СПГ, метан) по железной дороге. Собственное производство в Верхней Салде. Экспорт и все регионы РФ." />
+  <meta property="og:title" content="Аметист-СПГ — СПГ оптом от производителя" />
+  <meta property="og:description" content="Надёжные поставки СПГ по железной дороге. Ж/Д станция в 200 метрах от производства." />
+  <title>Аметист-СПГ — Производство и поставки СПГ (метана) оптом</title>
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (Play) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    /* ── Tailwind custom config ── */
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50:  '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              300: '#d8b4fe',
+              400: '#c084fc',
+              500: '#a855f7',
+              600: '#9333ea',
+              700: '#7e22ce',
+              800: '#6b21a8',
+              900: '#581c87',
+            },
+          },
+          backgroundImage: {
+            'brand-gradient': 'linear-gradient(135deg, #7e22ce 0%, #9333ea 40%, #c026d3 80%, #db2777 100%)',
+            'brand-gradient-soft': 'linear-gradient(135deg, #6b21a8 0%, #7e22ce 50%, #a21caf 100%)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ════════════════════════════════════════
+       BASE RESET & TOKENS
+    ════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    body { font-family: 'Montserrat', sans-serif; color: #1f2937; background: #fff; }
+
+    /* ── Custom scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #9333ea; border-radius: 3px; }
+
+    /* ── Selection ── */
+    ::selection { background: #e9d5ff; color: #581c87; }
+
+    /* ── Focus visible ── */
+    :focus-visible { outline: 2px solid #9333ea; outline-offset: 3px; border-radius: 4px; }
+
+    /* ════════════════════════════════════════
+       GRADIENT TEXT
+    ════════════════════════════════════════ */
+    .text-gradient {
+      background: linear-gradient(135deg, #7e22ce, #9333ea, #c026d3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ════════════════════════════════════════
+       HEADER
+    ════════════════════════════════════════ */
+    #header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    #header.scrolled {
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 2px 24px rgba(147,51,234,0.10);
+    }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(88,28,135,0.88) 0%,
+        rgba(109,40,217,0.78) 40%,
+        rgba(162,28,175,0.72) 100%
+      );
+      z-index: 1;
+    }
+    #hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://via.placeholder.com/1920x1080/1a0533/4a1d96?text=Industrial+Railway+Landscape');
+      background-size: cover;
+      background-position: center;
+      z-index: 0;
+    }
+    #hero .hero-content { position: relative; z-index: 2; }
+
+    /* Animated gradient orbs in hero */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+      animation: float 8s ease-in-out infinite;
+      z-index: 1;
+    }
+    .orb-1 { width: 500px; height: 500px; background: #7e22ce; top: -10%; right: -5%; animation-delay: 0s; }
+    .orb-2 { width: 350px; height: 350px; background: #db2777; bottom: -5%; left: 10%; animation-delay: 3s; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    /* ════════════════════════════════════════
+       BUTTONS
+    ════════════════════════════════════════ */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 32px;
+      background: linear-gradient(135deg, #7e22ce 0%, #9333ea 50%, #c026d3 100%);
+      color: #fff;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(147,51,234,0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(147,51,234,0.45);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      background: transparent;
+      color: #9333ea;
+      font-weight: 600;
+      font-size: 15px;
+      border: 2px solid #9333ea;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      text-decoration: none;
+    }
+    .btn-outline:hover {
+      background: #9333ea;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 40px;
+      background: linear-gradient(135deg, #c026d3 0%, #9333ea 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      box-shadow: 0 6px 28px rgba(192,38,211,0.45);
+    }
+    .btn-hero:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(192,38,211,0.55);
+    }
+
+    /* ════════════════════════════════════════
+       CARDS
+    ════════════════════════════════════════ */
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid rgba(147,51,234,0.12);
+      box-shadow: 0 2px 12px rgba(147,51,234,0.06);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(147,51,234,0.14);
+    }
+
+    .icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f3e8ff, #fdf4ff);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-wrap svg { width: 28px; height: 28px; color: #9333ea; }
+
+    /* ════════════════════════════════════════
+       SECTION HEADERS
+    ════════════════════════════════════════ */
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9333ea;
+      margin-bottom: 12px;
+    }
+    .section-label::before {
+      content: '';
+      display: block;
+      width: 24px; height: 2px;
+      background: linear-gradient(90deg, #9333ea, #c026d3);
+      border-radius: 1px;
+    }
+
+    /* ════════════════════════════════════════
+       CHECKLIST
+    ════════════════════════════════════════ */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(147,51,234,0.08);
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-icon {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #9333ea, #c026d3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ════════════════════════════════════════
+       TABLE (условия)
+    ════════════════════════════════════════ */
+    .terms-row {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 1px;
+      background: rgba(147,51,234,0.10);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 2px;
+    }
+    .terms-key {
+      background: #faf5ff;
+      padding: 16px 20px;
+      font-weight: 600;
+      font-size: 14px;
+      color: #6b21a8;
+    }
+    .terms-val {
+      background: #fff;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    /* ════════════════════════════════════════
+       DIRECTOR QUOTE
+    ════════════════════════════════════════ */
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 120px;
+      line-height: 0.6;
+      color: #e9d5ff;
+      float: left;
+      margin-right: 16px;
+      margin-top: 20px;
+    }
+
+    /* ════════════════════════════════════════
+       GALLERY
+    ════════════════════════════════════════ */
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(147,51,234,0.10);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: 0 12px 36px rgba(147,51,234,0.18);
+    }
+
+    /* ════════════════════════════════════════
+       MAP PLACEHOLDER
+    ════════════════════════════════════════ */
+    .map-placeholder {
+      background: linear-gradient(135deg, #f3e8ff 0%, #fdf4ff 100%);
+      border: 2px dashed rgba(147,51,234,0.25);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 280px;
+      color: #9333ea;
+    }
+
+    /* ════════════════════════════════════════
+       MOBILE MENU
+    ════════════════════════════════════════ */
+    #mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 5, 30, 0.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    #mobile-menu.open { display: flex; }
+    #mobile-menu a {
+      font-size: 22px;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    #mobile-menu a:hover { color: #c084fc; }
+
+    /* ════════════════════════════════════════
+       SECTION ALTERNATING BG
+    ════════════════════════════════════════ */
+    .bg-section-alt { background: #faf5ff; }
+
+    /* ════════════════════════════════════════
+       STAT COUNTERS
+    ════════════════════════════════════════ */
+    .stat-card {
+      text-align: center;
+      padding: 28px 20px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 12px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ════════════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════════════ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+      .orb { animation: none; }
+      .btn-primary:hover, .btn-hero:hover, .card:hover { transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════════════════════════
+     МОБИЛЬНОЕ МЕНЮ
+════════════════════════════════════════════════════════ -->
+<nav id="mobile-menu" role="dialog" aria-label="Мобильная навигация">
+  <button id="mobile-close" aria-label="Закрыть меню" class="absolute top-6 right-6 text-white">
+    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+  <a href="#about"    onclick="closeMobileMenu()">О компании</a>
+  <a href="#logistics" onclick="closeMobileMenu()">Логистика</a>
+  <a href="#terms"    onclick="closeMobileMenu()">Условия</a>
+  <a href="#clients"  onclick="closeMobileMenu()">Клиентам</a>
+  <a href="#contacts" onclick="closeMobileMenu()">Контакты</a>
+  <a href="tel:+79022559414" class="btn-primary mt-4">+7 902-255-94-14</a>
+</nav>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 1 — ШАПКА (HEADER)
+════════════════════════════════════════════════════════ -->
+<header id="header" class="py-4">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+
+    <!-- Логотип -->
+    <a href="#hero" class="flex items-center gap-3 flex-shrink-0" aria-label="Аметист-СПГ — на главную">
+      <!-- SVG логотип -->
+      <svg width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7e22ce"/>
+            <stop offset="60%" stop-color="#9333ea"/>
+            <stop offset="100%" stop-color="#c026d3"/>
+          </linearGradient>
+        </defs>
+        <!-- Кристалл аметиста -->
+        <polygon points="22,4 38,14 38,30 22,40 6,30 6,14" fill="url(#logoGrad)" opacity="0.15"/>
+        <polygon points="22,4 38,14 38,30 22,40 6,30 6,14" fill="none" stroke="url(#logoGrad)" stroke-width="2"/>
+        <!-- Внутренняя грань -->
+        <polygon points="22,10 33,17 33,27 22,34 11,27 11,17" fill="url(#logoGrad)" opacity="0.3"/>
+        <!-- Центральная точка -->
+        <circle cx="22" cy="22" r="4" fill="url(#logoGrad)"/>
+        <!-- Линии граней -->
+        <line x1="22" y1="4" x2="22" y2="10" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.6"/>
+        <line x1="22" y1="34" x2="22" y2="40" stroke="url(#logoGrad)" stroke-width="1.5" opacity="0.6"/>
+      </svg>
+      <div>
+        <div class="font-bold text-gray-900 text-lg leading-tight tracking-wide">Аметист<span class="text-gradient">-СПГ</span></div>
+        <div class="text-xs text-gray-500 font-medium leading-tight hidden sm:block">Производство СПГ. Ж/Д отгрузки и экспорт</div>
+      </div>
+    </a>
+
+    <!-- Десктоп-навигация -->
+    <nav class="hidden lg:flex items-center gap-7" aria-label="Основная навигация">
+      <a href="#about"     class="text-sm font-500 text-gray-600 hover:text-purple-700 transition-colors">О компании</a>
+      <a href="#logistics" class="text-sm font-500 text-gray-600 hover:text-purple-700 transition-colors">Логистика</a>
+      <a href="#terms"     class="text-sm font-500 text-gray-600 hover:text-purple-700 transition-colors">Условия</a>
+      <a href="#clients"   class="text-sm font-500 text-gray-600 hover:text-purple-700 transition-colors">Клиентам</a>
+    </nav>
+
+    <!-- Контакты + CTA -->
+    <div class="flex items-center gap-3">
+      <a href="tel:+79022559414" class="hidden md:flex items-center gap-2 text-sm font-600 text-gray-800 hover:text-purple-700 transition-colors">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+        </svg>
+        +7 902-255-94-14
+      </a>
+      <a href="#contacts" class="btn-primary text-sm py-2.5 px-5 hidden sm:inline-flex">Связаться</a>
+      <!-- Бургер -->
+      <button id="burger-btn" class="lg:hidden p-2 rounded-lg text-gray-700 hover:bg-purple-50 transition-colors" aria-label="Открыть меню">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 2 — HERO
+════════════════════════════════════════════════════════ -->
+<section id="hero" aria-label="Главный экран">
+  <div id="hero-bg" role="img" aria-label="Промышленный пейзаж с железнодорожными путями"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+
+  <div class="hero-content max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 pt-40">
+    <div class="max-w-3xl">
+
+      <!-- Лейбл -->
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur border border-white/20 rounded-full px-4 py-2 mb-8">
+        <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+        <span class="text-white/90 text-sm font-medium">Производство СПГ · Верхняя Салда · ГОСТ 34894-2022</span>
+      </div>
+
+      <h1 class="text-white font-extrabold leading-tight mb-6"
+          style="font-size: clamp(2rem, 5vw, 3.5rem); text-shadow: 0 2px 20px rgba(0,0,0,0.3);">
+        СПГ (метан) оптом<br/>
+        <span style="background:linear-gradient(90deg,#e879f9,#a78bfa); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">
+          от производителя
+        </span><br/>
+        Надёжные поставки<br class="hidden sm:block"/>
+        по железной дороге
+      </h1>
+
+      <p class="text-white/80 text-lg font-400 leading-relaxed mb-10 max-w-2xl"
+         style="font-size: clamp(1rem, 1.8vw, 1.2rem);">
+        Собственное производство в Верхней Салде. Прямая отгрузка в цистернах
+        и контейнерах от станции в&nbsp;200 метрах. Работаем на экспорт и со
+        всеми регионами РФ.
+      </p>
+
+      <div class="flex flex-wrap gap-4 items-center">
+        <a href="#contacts" class="btn-hero">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+          </svg>
+          Обсудить поставку
+        </a>
+        <a href="#about" class="inline-flex items-center gap-2 text-white/70 font-medium hover:text-white transition-colors text-sm">
+          Узнать подробнее
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <path d="M12 5l7 7-7 7"/><path d="M5 12h14"/>
+          </svg>
+        </a>
+      </div>
+
+      <!-- Краткие статы -->
+      <div class="grid grid-cols-3 gap-4 mt-14 max-w-xl">
+        <div class="stat-card">
+          <div class="text-white font-extrabold" style="font-size: clamp(1.5rem,3vw,2.2rem);">1,5</div>
+          <div class="text-white/60 text-xs font-medium mt-1">т/час производительность</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-white font-extrabold" style="font-size: clamp(1.5rem,3vw,2.2rem);">200</div>
+          <div class="text-white/60 text-xs font-medium mt-1">метров до станции</div>
+        </div>
+        <div class="stat-card">
+          <div class="text-white font-extrabold" style="font-size: clamp(1.5rem,3vw,2.2rem);">30+</div>
+          <div class="text-white/60 text-xs font-medium mt-1">тонн в сутки</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce" aria-hidden="true">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 3 — О КОМПАНИИ И ПРОДУКТЕ
+════════════════════════════════════════════════════════ -->
+<section id="about" class="py-20 bg-white" aria-label="О компании">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Левая колонка: текст -->
+      <div class="fade-in">
+        <div class="section-label">О компании</div>
+        <h2 class="font-extrabold text-gray-900 mb-6" style="font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.2;">
+          ООО «Аметист-СПГ» —<br/>
+          <span class="text-gradient">малотоннажное производство</span><br/>
+          сжиженного природного газа
+        </h2>
+        <p class="text-gray-600 text-base leading-relaxed mb-6">
+          Мы производим СПГ мощностью <strong class="text-gray-800">1,5 тонны в час</strong> на собственном
+          предприятии в Верхней Салде (Свердловская область), расположенном на территории
+          ОЭЗ «Титановая долина». Производство сертифицировано, продукт проходит
+          контроль в аккредитованной лаборатории.
+        </p>
+        <p class="text-gray-600 text-base leading-relaxed mb-8">
+          Ключевое преимущество — собственная ж/д инфраструктура: станция находится
+          в <strong class="text-gray-800">200 метрах</strong> от площадки. Это исключает лишнее логистическое
+          плечо и обеспечивает конкурентоспособную цену для любого региона РФ и экспорта.
+        </p>
+
+        <!-- Продуктовый бейдж -->
+        <div class="inline-flex flex-col gap-2 bg-gradient-to-br from-purple-50 to-fuchsia-50 border border-purple-100 rounded-xl p-5">
+          <div class="flex items-center gap-2">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" aria-hidden="true">
+              <path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+            </svg>
+            <span class="text-sm font-700 text-purple-800">Газ природный сжиженный, марка Б</span>
+          </div>
+          <div class="text-xs text-purple-600 font-500">ГОСТ 34894-2022 · Чистый метан · Стабильные характеристики</div>
+          <div class="text-xs text-purple-500">Паспорт качества на каждую партию · ФБУ «Уралтест»</div>
+        </div>
+      </div>
+
+      <!-- Правая колонка: карточки-характеристики -->
+      <div class="grid grid-cols-2 gap-4 fade-in">
+        <!-- Карточка 1 -->
+        <div class="card p-6 col-span-2">
+          <div class="flex items-start gap-4">
+            <div class="icon-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-700 text-gray-900 mb-1">Собственное производство</h3>
+              <p class="text-sm text-gray-500 leading-relaxed">Верхняя Салда, ОЭЗ «Титановая долина». Производительность 1,5 т/ч — без посредников и наценок.</p>
+            </div>
+          </div>
+        </div>
+        <!-- Карточка 2 -->
+        <div class="card p-5">
+          <div class="icon-wrap mb-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/>
+            </svg>
+          </div>
+          <h3 class="font-700 text-gray-900 text-sm mb-1">Контроль качества</h3>
+          <p class="text-xs text-gray-500 leading-relaxed">Собственная лаборатория, аккредитованная ФБУ «Уралтест»</p>
+        </div>
+        <!-- Карточка 3 -->
+        <div class="card p-5">
+          <div class="icon-wrap mb-3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <h3 class="font-700 text-gray-900 text-sm mb-1">Паспорт на партию</h3>
+          <p class="text-xs text-gray-500 leading-relaxed">Полная документация: ГОСТ, сертификаты, анализы состава</p>
+        </div>
+        <!-- Карточка 4 -->
+        <div class="card p-5 col-span-2 bg-gradient-to-r from-purple-600 to-fuchsia-600 border-0">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-white/70 text-xs font-600 mb-1">Фирменный стандарт</div>
+              <div class="text-white font-700 text-base">ГОСТ 34894-2022</div>
+              <div class="text-white/70 text-xs mt-0.5">Газ природный сжиженный, марка Б</div>
+            </div>
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 2a10 10 0 110 20 10 10 0 010-20z"/><path d="M12 6v6l4 2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 4 — ЛОГИСТИКА И ПРЕИМУЩЕСТВА
+════════════════════════════════════════════════════════ -->
+<section id="logistics" class="py-20 bg-section-alt" aria-label="Логистика">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14 fade-in">
+      <div class="section-label mx-auto" style="justify-content:center;">Логистика</div>
+      <h2 class="font-extrabold text-gray-900 mt-2" style="font-size: clamp(1.5rem, 3vw, 2.2rem);">
+        Как мы доставляем <span class="text-gradient">СПГ</span>
+      </h2>
+      <p class="text-gray-500 text-base mt-3 max-w-xl mx-auto">
+        Железнодорожная логистика — наше ключевое конкурентное преимущество. Быстро, надёжно, в любую точку.
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <!-- Карточка 1: Станция -->
+      <div class="card p-6 fade-in">
+        <div class="icon-wrap mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M2 12h3M19 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12"/>
+          </svg>
+        </div>
+        <div class="text-2xl font-extrabold text-purple-700 mb-1">200 м</div>
+        <h3 class="font-700 text-gray-900 mb-2">Станция рядом</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">
+          Ж/Д станция находится в <strong>200 метрах</strong> от производства. Отгрузка без лишнего плеча — прямо с завода в вагон.
+        </p>
+      </div>
+
+      <!-- Карточка 2: Виды отгрузки -->
+      <div class="card p-6 fade-in" style="transition-delay: 0.1s;">
+        <div class="icon-wrap mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="1" y="3" width="15" height="13" rx="1"/>
+            <path d="M16 8h4l3 5v3h-7V8zM5.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM18.5 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-gray-900 mb-2">Варианты отгрузки</h3>
+        <ul class="text-sm text-gray-500 space-y-1.5">
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span>Ж/Д цистерны</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span>Криогенные контейнеры</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span>Самовывоз автотранспортом</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span>Доставка газовозом</li>
+        </ul>
+      </div>
+
+      <!-- Карточка 3: Экспорт -->
+      <div class="card p-6 fade-in" style="transition-delay: 0.2s;">
+        <div class="icon-wrap mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-gray-900 mb-2">Экспортные поставки</h3>
+        <p class="text-sm text-gray-500 leading-relaxed mb-3">
+          Опыт работы на международных рынках:
+        </p>
+        <div class="flex flex-wrap gap-1.5">
+          <span class="bg-purple-50 text-purple-700 text-xs font-600 px-2.5 py-1 rounded-full">🇲🇳 Монголия</span>
+          <span class="bg-purple-50 text-purple-700 text-xs font-600 px-2.5 py-1 rounded-full">🇰🇿 Казахстан</span>
+          <span class="bg-purple-50 text-purple-700 text-xs font-600 px-2.5 py-1 rounded-full">🇨🇳 Китай</span>
+          <span class="bg-purple-50 text-purple-700 text-xs font-600 px-2.5 py-1 rounded-full">Другие страны</span>
+        </div>
+      </div>
+
+      <!-- Карточка 4: Все регионы РФ -->
+      <div class="card p-6 fade-in" style="transition-delay: 0.3s;">
+        <div class="icon-wrap mb-4">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <h3 class="font-700 text-gray-900 mb-2">Любой регион РФ</h3>
+        <p class="text-sm text-gray-500 leading-relaxed">
+          От <strong>Калининграда</strong> до <strong>Дальнего Востока</strong>. Расчёт логистики и доставка под ключ в любую точку страны.
+        </p>
+        <div class="mt-3 flex items-center gap-2 text-xs text-purple-600 font-600">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+          Единая ценовая политика
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Дополнительный визуальный блок: маршрут -->
+    <div class="mt-10 card p-8 fade-in bg-gradient-to-r from-purple-700 to-fuchsia-600 border-0">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-white">
+        <div class="text-center">
+          <div class="text-3xl font-extrabold">🏭</div>
+          <div class="font-700 text-sm mt-1">Производство</div>
+          <div class="text-white/60 text-xs">Верхняя Салда</div>
+        </div>
+        <div class="flex-1 flex items-center justify-center gap-2">
+          <div class="h-0.5 flex-1 bg-white/20"></div>
+          <div class="text-white/50 text-xs font-600 tracking-widest">200М</div>
+          <div class="h-0.5 flex-1 bg-white/20"></div>
+          <div class="text-white/50 text-xs font-600 tracking-widest">→</div>
+          <div class="h-0.5 flex-1 bg-white/20"></div>
+          <div class="text-white/50 text-xs font-600 tracking-widest">Ж/Д</div>
+          <div class="h-0.5 flex-1 bg-white/20"></div>
+          <div class="text-white/50 text-xs font-600 tracking-widest">→</div>
+          <div class="h-0.5 flex-1 bg-white/20"></div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-extrabold">🚂</div>
+          <div class="font-700 text-sm mt-1">Ж/Д станция</div>
+          <div class="text-white/60 text-xs">200 метров</div>
+        </div>
+        <div class="flex-1 flex items-center justify-center gap-2 hidden md:flex">
+          <div class="h-0.5 flex-1 bg-white/20"></div>
+          <div class="text-white/50 text-xs font-600 tracking-widest">→</div>
+          <div class="h-0.5 flex-1 bg-white/20"></div>
+        </div>
+        <div class="text-center">
+          <div class="text-3xl font-extrabold">🗺️</div>
+          <div class="font-700 text-sm mt-1">Любая точка</div>
+          <div class="text-white/60 text-xs">РФ и экспорт</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 5 — УСЛОВИЯ РАБОТЫ
+════════════════════════════════════════════════════════ -->
+<section id="terms" class="py-20 bg-white" aria-label="Условия работы">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+      <div class="fade-in">
+        <div class="section-label">Условия работы</div>
+        <h2 class="font-extrabold text-gray-900 mb-4" style="font-size: clamp(1.5rem, 3vw, 2.2rem);">
+          Прозрачные условия <span class="text-gradient">без лишних формальностей</span>
+        </h2>
+        <p class="text-gray-500 text-base leading-relaxed mb-8">
+          Мы ценим долгосрочные партнёрства и готовы адаптировать условия под реальные потребности вашего бизнеса.
+        </p>
+
+        <!-- Таблица условий -->
+        <div class="space-y-0.5 rounded-xl overflow-hidden shadow-sm border border-purple-100">
+          <div class="terms-row">
+            <div class="terms-key">
+              <div class="flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                </svg>
+                Объём
+              </div>
+            </div>
+            <div class="terms-val">До <strong>30 тонн в сутки</strong>, крупные партии под заказ</div>
+          </div>
+          <div class="terms-row">
+            <div class="terms-key">
+              <div class="flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" aria-hidden="true">
+                  <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 100 7h5a3.5 3.5 0 110 7H6"/>
+                </svg>
+                Цена
+              </div>
+            </div>
+            <div class="terms-val">Индивидуально <strong>под объём и логистику</strong></div>
+          </div>
+          <div class="terms-row">
+            <div class="terms-key">
+              <div class="flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" aria-hidden="true">
+                  <rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/>
+                </svg>
+                Оплата
+              </div>
+            </div>
+            <div class="terms-val">Безналичный расчёт. <strong>Отсрочка</strong> для надёжных партнёров</div>
+          </div>
+          <div class="terms-row">
+            <div class="terms-key">
+              <div class="flex items-center gap-2">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="2" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/>
+                </svg>
+                Документы
+              </div>
+            </div>
+            <div class="terms-val">
+              Полный пакет: счета-фактуры, УПД, Ж/Д накладные, экспортные документы
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка: фото или визуальный акцент -->
+      <div class="fade-in">
+        <img
+          src="https://via.placeholder.com/600x440/2d1b69/c084fc?text=Производственный+цех+СПГ"
+          alt="Производственный цех ООО Аметист-СПГ в Верхней Салде"
+          width="600" height="440"
+          loading="lazy"
+          class="rounded-2xl shadow-xl w-full object-cover"
+          style="border: 2px solid rgba(147,51,234,0.15);"
+        />
+        <div class="mt-4 grid grid-cols-3 gap-3">
+          <div class="card p-4 text-center">
+            <div class="text-2xl font-extrabold text-gradient">30+</div>
+            <div class="text-xs text-gray-500 mt-1 font-500">т/сутки</div>
+          </div>
+          <div class="card p-4 text-center">
+            <div class="text-2xl font-extrabold text-gradient">Б</div>
+            <div class="text-xs text-gray-500 mt-1 font-500">Марка СПГ</div>
+          </div>
+          <div class="card p-4 text-center">
+            <div class="text-2xl font-extrabold text-gradient">ОЭЗ</div>
+            <div class="text-xs text-gray-500 mt-1 font-500">Тит. долина</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 6 — КОМУ ВЫГОДНО (ЦА)
+════════════════════════════════════════════════════════ -->
+<section id="clients" class="py-20 bg-section-alt" aria-label="Целевая аудитория">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Левая: визуал -->
+      <div class="fade-in order-2 lg:order-1">
+        <img
+          src="https://via.placeholder.com/580x500/1a0533/a78bfa?text=Промышленное+предприятие"
+          alt="Промышленное предприятие — потребитель СПГ"
+          width="580" height="500"
+          loading="lazy"
+          class="rounded-2xl shadow-xl w-full object-cover"
+        />
+      </div>
+
+      <!-- Правая: список ЦА -->
+      <div class="order-1 lg:order-2 fade-in">
+        <div class="section-label">Клиентам</div>
+        <h2 class="font-extrabold text-gray-900 mb-3" style="font-size: clamp(1.5rem, 3vw, 2.2rem);">
+          Кому выгодно <span class="text-gradient">работать с нами</span>
+        </h2>
+        <p class="text-gray-500 text-base leading-relaxed mb-8">
+          Мы ориентированы на В2В-партнёров, которым важны стабильность поставок,
+          конкурентная цена и надёжная документация.
+        </p>
+
+        <div class="space-y-0">
+          <div class="check-item">
+            <div class="check-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-600 text-gray-900 text-sm">Промышленные предприятия</div>
+              <div class="text-xs text-gray-500 mt-0.5">В регионах без локального производства СПГ — мы доставим напрямую с завода</div>
+            </div>
+          </div>
+          <div class="check-item">
+            <div class="check-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-600 text-gray-900 text-sm">Трейдеры и экспортные компании</div>
+              <div class="text-xs text-gray-500 mt-0.5">Опыт ВЭД, полный комплект экспортных документов, гибкие объёмы</div>
+            </div>
+          </div>
+          <div class="check-item">
+            <div class="check-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-600 text-gray-900 text-sm">Владельцы АГНКС и автопарков</div>
+              <div class="text-xs text-gray-500 mt-0.5">Стабильный газ высокой чистоты для заправочных станций и корпоративных автопарков</div>
+            </div>
+          </div>
+          <div class="check-item">
+            <div class="check-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-600 text-gray-900 text-sm">Коммунальные службы и котельные</div>
+              <div class="text-xs text-gray-500 mt-0.5">Надёжная замена сетевому газу и мазуту — экономия и экологичность</div>
+            </div>
+          </div>
+          <div class="check-item">
+            <div class="check-icon" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-600 text-gray-900 text-sm">Тепличные хозяйства</div>
+              <div class="text-xs text-gray-500 mt-0.5">Стабильный обогрев и углекислый газ для теплиц — всесезонно и по всей России</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8">
+          <a href="#contacts" class="btn-primary">
+            Обсудить поставку
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 7 — СЛОВО РУКОВОДИТЕЛЯ
+════════════════════════════════════════════════════════ -->
+<section id="director" class="py-20 bg-white" aria-label="Слово руководителя">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12 fade-in">
+      <div class="section-label mx-auto" style="justify-content:center;">Руководство</div>
+    </div>
+
+    <div class="card p-8 md:p-12 fade-in">
+      <div class="flex flex-col md:flex-row gap-8 items-start">
+
+        <!-- Фото директора (плейсхолдер) -->
+        <div class="flex-shrink-0 text-center">
+          <img
+            src="https://via.placeholder.com/180x200/4c1d95/e9d5ff?text=Директор"
+            alt="Директор ООО Аметист-СПГ"
+            width="180" height="200"
+            loading="lazy"
+            class="rounded-xl shadow-lg mx-auto object-cover"
+            style="border: 3px solid rgba(147,51,234,0.2);"
+          />
+          <div class="mt-3">
+            <div class="font-700 text-gray-900 text-sm">Руководитель</div>
+            <div class="text-xs text-purple-600 font-600 mt-0.5">ООО «Аметист-СПГ»</div>
+          </div>
+        </div>
+
+        <!-- Цитата -->
+        <div class="flex-1">
+          <div class="quote-mark" aria-hidden="true">"</div>
+          <blockquote class="text-gray-700 text-lg font-500 leading-relaxed italic" style="font-size: clamp(1rem, 1.8vw, 1.2rem);">
+            Мы сознательно сделали ставку на железнодорожную логистику. Это позволяет нам
+            быть интересными для партнёров из любых регионов и на экспорт — там, где
+            по-настоящему нужен стабильный СПГ.
+          </blockquote>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <span class="bg-purple-50 text-purple-700 text-xs font-700 px-3 py-1.5 rounded-full">Собственное производство</span>
+            <span class="bg-fuchsia-50 text-fuchsia-700 text-xs font-700 px-3 py-1.5 rounded-full">Ж/Д логистика</span>
+            <span class="bg-indigo-50 text-indigo-700 text-xs font-700 px-3 py-1.5 rounded-full">Экспорт</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 8 — ФОТОГАЛЕРЕЯ
+════════════════════════════════════════════════════════ -->
+<section id="gallery" class="py-20 bg-section-alt" aria-label="Фотогалерея">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-12 fade-in">
+      <div class="section-label mx-auto" style="justify-content:center;">Производство</div>
+      <h2 class="font-extrabold text-gray-900 mt-2" style="font-size: clamp(1.5rem, 3vw, 2.2rem);">
+        Наше <span class="text-gradient">предприятие</span>
+      </h2>
+    </div>
+
+    <!-- Галерея: 2 большие + 2 маленькие -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 fade-in">
+
+      <!-- Большое фото (span 2 на md+) -->
+      <div class="gallery-item col-span-2 row-span-1" style="height:280px;">
+        <img
+          src="https://via.placeholder.com/800x280/2d1b69/c084fc?text=Общий+вид+производства+СПГ"
+          alt="Общий вид производства СПГ Аметист-СПГ"
+          width="800" height="280"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Фото ЖД путей -->
+      <div class="gallery-item" style="height:280px;">
+        <img
+          src="https://via.placeholder.com/400x280/1a0533/a78bfa?text=Ж%2FД+пути+у+завода"
+          alt="Железнодорожные пути рядом с заводом"
+          width="400" height="280"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <!-- Фото отгрузки -->
+      <div class="gallery-item" style="height:280px;">
+        <img
+          src="https://via.placeholder.com/400x280/3b0764/e879f9?text=Отгрузка+СПГ+в+цистерны"
+          alt="Процесс отгрузки СПГ в цистерны"
+          width="400" height="280"
+          loading="lazy"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 9 — КОНТАКТЫ
+════════════════════════════════════════════════════════ -->
+<section id="contacts" class="py-20 bg-white" aria-label="Контакты">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="text-center mb-14 fade-in">
+      <div class="section-label mx-auto" style="justify-content:center;">Контакты</div>
+      <h2 class="font-extrabold text-gray-900 mt-2" style="font-size: clamp(1.5rem, 3vw, 2.2rem);">
+        Получить <span class="text-gradient">коммерческое предложение</span>
+      </h2>
+      <p class="text-gray-500 text-base mt-3 max-w-2xl mx-auto leading-relaxed">
+        Укажите планируемый объём, регион доставки и способ отгрузки —
+        мы оперативно подготовим КП.
+      </p>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 items-start">
+
+      <!-- Контактная информация -->
+      <div class="fade-in space-y-6">
+
+        <!-- Телефон -->
+        <div class="card p-6 flex items-start gap-4">
+          <div class="icon-wrap flex-shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs text-gray-400 font-600 uppercase tracking-wider mb-1">Телефон</div>
+            <a href="tel:+79022559414" class="text-xl font-700 text-gray-900 hover:text-purple-700 transition-colors">
+              +7 902-255-94-14
+            </a>
+            <div class="text-xs text-gray-400 mt-1">Звоните в рабочие дни с 9:00 до 18:00 (МСК+2)</div>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="card p-6 flex items-start gap-4">
+          <div class="icon-wrap flex-shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs text-gray-400 font-600 uppercase tracking-wider mb-1">Email</div>
+            <a href="mailto:Lbik@ya.ru" class="text-lg font-700 text-gray-900 hover:text-purple-700 transition-colors">
+              Lbik@ya.ru
+            </a>
+            <div class="text-xs text-gray-400 mt-1">Отвечаем в течение одного рабочего дня</div>
+          </div>
+        </div>
+
+        <!-- Адрес -->
+        <div class="card p-6 flex items-start gap-4">
+          <div class="icon-wrap flex-shrink-0">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="text-xs text-gray-400 font-600 uppercase tracking-wider mb-1">Адрес</div>
+            <div class="text-sm font-600 text-gray-900 leading-relaxed">
+              Свердловская область, г. Верхняя Салда,<br/>
+              ул. Оптимистов, д. 3
+            </div>
+            <div class="inline-flex items-center gap-1 bg-purple-50 text-purple-700 text-xs font-700 px-2.5 py-1 rounded-full mt-2">
+              ОЭЗ «Титановая долина»
+            </div>
+          </div>
+        </div>
+
+        <!-- Реквизит -->
+        <div class="bg-gradient-to-r from-purple-700 to-fuchsia-600 rounded-xl p-5 text-white">
+          <div class="font-700 mb-1">ООО «Аметист-СПГ»</div>
+          <div class="text-white/70 text-xs leading-relaxed">
+            Производство · Ж/Д отгрузки · Экспорт СПГ<br/>
+            ГОСТ 34894-2022 · Марка Б
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Карта (плейсхолдер) + форма заявки -->
+      <div class="fade-in space-y-6">
+
+        <!-- Плейсхолдер Яндекс.Карты -->
+        <div class="map-placeholder" role="img" aria-label="Карта расположения производства">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#9333ea" stroke-width="1.5" aria-hidden="true">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <div class="font-700 text-purple-800 text-sm">Яндекс.Карта</div>
+          <div class="text-purple-400 text-xs text-center max-w-xs leading-relaxed">
+            Верхняя Салда, ул. Оптимистов, 3<br/>
+            ОЭЗ «Титановая долина»<br/><br/>
+            <em>Для отображения карты подключите API Яндекс.Карт</em>
+          </div>
+        </div>
+
+        <!-- Быстрая форма заявки -->
+        <div class="card p-6">
+          <h3 class="font-700 text-gray-900 mb-1">Быстрая заявка</h3>
+          <p class="text-xs text-gray-400 mb-4">Заполните форму — мы свяжемся в течение 2 часов</p>
+          <form onsubmit="handleFormSubmit(event)" novalidate>
+            <div class="space-y-3">
+              <div>
+                <label for="name" class="block text-xs font-600 text-gray-600 mb-1">Имя и компания</label>
+                <input type="text" id="name" name="name" placeholder="Иван Иванов, ООО «Компания»" required
+                  class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 transition-all" />
+              </div>
+              <div>
+                <label for="phone" class="block text-xs font-600 text-gray-600 mb-1">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 ___ ___-__-__" required
+                  class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 transition-all" />
+              </div>
+              <div>
+                <label for="volume" class="block text-xs font-600 text-gray-600 mb-1">Объём и регион доставки</label>
+                <input type="text" id="volume" name="volume" placeholder="напр.: 20 т/мес, Новосибирск"
+                  class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 transition-all" />
+              </div>
+              <div>
+                <label for="message" class="block text-xs font-600 text-gray-600 mb-1">Комментарий</label>
+                <textarea id="message" name="message" rows="3" placeholder="Способ отгрузки, дополнительные требования..."
+                  class="w-full border border-gray-200 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-purple-400 focus:ring-2 focus:ring-purple-100 transition-all resize-none"></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full justify-center">
+                Отправить заявку
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"/>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                </svg>
+              </button>
+            </div>
+            <div id="form-success" class="hidden mt-3 p-3 bg-green-50 border border-green-200 rounded-lg text-green-700 text-sm font-500 text-center">
+              ✅ Заявка отправлена! Свяжемся с вами в ближайшее время.
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════
+     СЕКЦИЯ 10 — ПОДВАЛ (FOOTER)
+════════════════════════════════════════════════════════ -->
+<footer class="bg-gray-900 text-white py-12" aria-label="Подвал сайта">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
+
+      <!-- Логотип и описание -->
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-3 mb-4">
+          <svg width="40" height="40" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="logoGrad2" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#9333ea"/>
+                <stop offset="100%" stop-color="#c026d3"/>
+              </linearGradient>
+            </defs>
+            <polygon points="22,4 38,14 38,30 22,40 6,30 6,14" fill="url(#logoGrad2)" opacity="0.2"/>
+            <polygon points="22,4 38,14 38,30 22,40 6,30 6,14" fill="none" stroke="url(#logoGrad2)" stroke-width="2"/>
+            <polygon points="22,10 33,17 33,27 22,34 11,27 11,17" fill="url(#logoGrad2)" opacity="0.4"/>
+            <circle cx="22" cy="22" r="4" fill="url(#logoGrad2)"/>
+          </svg>
+          <div>
+            <div class="font-bold text-white text-lg">Аметист-СПГ</div>
+            <div class="text-gray-400 text-xs">Производство СПГ. Ж/Д отгрузки и экспорт</div>
+          </div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
+          Малотоннажное производство сжиженного природного газа. Марка Б, ГОСТ 34894-2022.
+          Верхняя Салда, ОЭЗ «Титановая долина».
+        </p>
+      </div>
+
+      <!-- Навигация -->
+      <div>
+        <h4 class="text-white font-700 text-sm mb-4 uppercase tracking-wider">Разделы</h4>
+        <ul class="space-y-2.5">
+          <li><a href="#about"     class="text-gray-400 text-sm hover:text-purple-300 transition-colors">О компании</a></li>
+          <li><a href="#logistics" class="text-gray-400 text-sm hover:text-purple-300 transition-colors">Логистика</a></li>
+          <li><a href="#terms"     class="text-gray-400 text-sm hover:text-purple-300 transition-colors">Условия работы</a></li>
+          <li><a href="#clients"   class="text-gray-400 text-sm hover:text-purple-300 transition-colors">Клиентам</a></li>
+          <li><a href="#gallery"   class="text-gray-400 text-sm hover:text-purple-300 transition-colors">Галерея</a></li>
+          <li><a href="#contacts"  class="text-gray-400 text-sm hover:text-purple-300 transition-colors">Контакты</a></li>
+        </ul>
+      </div>
+
+      <!-- Контакты -->
+      <div>
+        <h4 class="text-white font-700 text-sm mb-4 uppercase tracking-wider">Контакты</h4>
+        <div class="space-y-3">
+          <a href="tel:+79022559414" class="flex items-center gap-2 text-gray-400 text-sm hover:text-purple-300 transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/>
+            </svg>
+            +7 902-255-94-14
+          </a>
+          <a href="mailto:Lbik@ya.ru" class="flex items-center gap-2 text-gray-400 text-sm hover:text-purple-300 transition-colors">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+            </svg>
+            Lbik@ya.ru
+          </a>
+          <div class="flex items-start gap-2 text-gray-400 text-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="mt-0.5 flex-shrink-0" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>г. Верхняя Салда,<br/>ул. Оптимистов, 3<br/>ОЭЗ «Титановая долина»</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Нижняя строка -->
+    <div class="border-t border-gray-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-gray-500 text-sm">
+        © 2026 ООО «Аметист-СПГ». Все права защищены.
+      </div>
+      <div class="text-gray-600 text-xs">
+        Газ природный сжиженный · Марка Б · ГОСТ 34894-2022
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════ -->
+<script>
+  /* ── Header scroll effect ── */
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 40) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  }, { passive: true });
+
+  /* ── Мобильное меню ── */
+  const burgerBtn  = document.getElementById('burger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileClose = document.getElementById('mobile-close');
+
+  function openMobileMenu() {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMobileMenu() {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  burgerBtn.addEventListener('click', openMobileMenu);
+  mobileClose.addEventListener('click', closeMobileMenu);
+
+  // Закрытие по Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMobileMenu();
+  });
+
+  /* ── Scroll-reveal анимации ── */
+  const fadeEls = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // небольшой stagger для нескольких элементов подряд
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  fadeEls.forEach(el => observer.observe(el));
+
+  /* ── Плавный скролл к якорям ── */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ── Форма заявки ── */
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button[type="submit"]');
+    const successMsg = document.getElementById('form-success');
+    btn.disabled = true;
+    btn.textContent = 'Отправляем...';
+    // Имитация отправки
+    setTimeout(() => {
+      e.target.reset();
+      btn.disabled = false;
+      btn.innerHTML = 'Отправить заявку <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+      successMsg.classList.remove('hidden');
+      setTimeout(() => successMsg.classList.add('hidden'), 5000);
+    }, 900);
+  }
+
+  /* ── Телефонная маска ── */
+  const phoneInput = document.getElementById('phone');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', function() {
+      let v = this.value.replace(/\D/g, '');
+      if (v.startsWith('8')) v = '7' + v.slice(1);
+      if (v.startsWith('7') && v.length > 1) {
+        this.value = '+7 ' + v.slice(1,4) + (v.length > 4 ? ' ' + v.slice(4,7) : '') +
+          (v.length > 7 ? '-' + v.slice(7,9) : '') + (v.length > 9 ? '-' + v.slice(9,11) : '');
+      } else {
+        this.value = v ? '+' + v : '';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
